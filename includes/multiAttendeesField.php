@@ -16,11 +16,11 @@ class MultiAttendeesField extends \FluentForm\App\Services\FormBuilder\BaseField
     public function getComponent()
     {
         return [
-            'index'       => 20,
+            'index'       => 20, // Position in the editor
             'element'     => $this->key,
             'attributes'  => [
                 'name'  => $this->key,
-                'type'  => 'repeat_container',
+                'type'  => 'repeat_container', // Type
                 'value' => '',
             ],
             'settings'    => [
