@@ -26,7 +26,7 @@ add_action('fluentform/loaded', function () {
 add_action( 'admin_notices', 'ff_multi_attendees_admin_notices');
 function ff_multi_attendees_admin_notices() {
     if(!IS_FF_PRO){
-        wp_admin_notice( __('You need the Fluent Forms PRO plugin!'), [ 'type' => 'warning' ] );
+        wp_admin_notice( __('You need the "Fluent Forms PRO" plugin to use the "'.(get_plugin_data( __FILE__ ))['Name'].'" plugin!'), [ 'type' => 'warning' ] );
     }
 }
 
