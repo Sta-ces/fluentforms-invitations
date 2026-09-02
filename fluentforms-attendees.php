@@ -12,29 +12,30 @@
 if (!defined('ABSPATH')) exit; // Exit if accessed directly.
 
 define('FLUENT_BLOCK_NAME', 'multi_attendees');
+define('IS_FF_PRO', is_plugin_active('fluentformpro/fluentformpro.php'));
 
 require_once __DIR__ . '/includes/multiAttendeesField.php';
 require_once __DIR__ . '/includes/submissionInserted.php';
 
 add_action('fluentform/loaded', function () {
-    new MultiAttendeesField();
+    if(IS_FF_PRO){
+        new MultiAttendeesField();
+    }
 });
 
-add_action( 'admin_notices', 'srfb_admin_notices');
-function srfb_admin_notices() {
-    if(!is_plugin_active('fluentformpro/fluentformpro.php')){
-        wp_admin_notice( __('You need Fluent Form PRO plugin!'), [ 'type' => 'warning' ] );
+add_action( 'admin_notices', 'ff_multi_attendees_admin_notices');
+function ff_multi_attendees_admin_notices() {
+    if(!IS_FF_PRO){
+        wp_admin_notice( __('You need the Fluent Forms PRO plugin!'), [ 'type' => 'warning' ] );
     }
 }
 
 register_activation_hook(__FILE__, 'fluentforms_invitations_activate');
 function fluentforms_invitations_activate(){
     update_option('fluentforms_attendees_actived', true);
-    flush_rewrite_rules();
 }
 
 register_deactivation_hook(__FILE__, 'fluentforms_invitations_deactivate');
 function fluentforms_invitations_deactivate(){
     delete_option('fluentforms_attendees_actived');
-    flush_rewrite_rules();
 }
